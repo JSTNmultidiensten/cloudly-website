@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit.woff" as="font" type="font/woff" crossorigin>
-<style>@font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}@font-face{font-family:"Nunito";src:url(/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}.wallbanner{display:grid;grid-template-columns:.8fr 1.2fr;align-items:stretch;background:#FFE3EC;border-radius:28px;overflow:hidden;margin:20px 0 40px;box-shadow:0 24px 50px -30px rgba(18,61,51,.35)}
+<style>@font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}@font-face{font-family:"Nunito";src:url(/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}.wallbanner{display:grid;grid-template-columns:.8fr 1.2fr;align-items:stretch;background:#FFE3EC;border-radius:28px;overflow:hidden;margin:6px 0 24px;box-shadow:0 24px 50px -30px rgba(18,61,51,.35)}
 .wallbanner img{display:block;width:100%;height:100%;max-height:520px;object-fit:cover}
 .wallbanner .wb-tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px)}
 .wallbanner b{display:block;font:400 clamp(26px,3.5vw,40px)/1.12 var(--display);margin-bottom:12px}
@@ -177,6 +177,10 @@ footer a{color:inherit}
   <section>
     <h2>The Cloudly Wall</h2>
     <p class="sub">Onze favoriete momenten van jullie, met jouw Cloud in beeld. Na de lancering vullen we de wall stap voor stap met jullie foto's.</p>
+    <div class="wallbanner">
+      <img src="/photos/community-wall.webp" srcset="/photos/community-wall-sm.webp 480w, /photos/community-wall.webp 896w" sizes="(max-width:760px) 100vw, 40vw" alt="Een blikje Cloudly Strawberry Cloud voor een roze wall vol polaroids" loading="lazy" width="896" height="1200">
+      <div class="wb-tx"><b>Zo kan jouw Cloud-moment eruitzien</b><span>Post je foto, tag @drinkcloudly en wie weet hangt jouw blikje straks op onze wall, op de website en op onze socials.</span></div>
+    </div>
     <div class="wall">
       <div class="tile you"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg><b>Jouw foto<br>kan hier staan</b><small>Tag @drinkcloudly of <a href="#insturen" style="color:inherit">stuur hem in</a></small></div>
       <div class="tile"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg>binnenkort</div>
@@ -196,11 +200,6 @@ footer a{color:inherit}
       <div class="tile extra" hidden><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg>binnenkort</div>
       <button class="tile more" type="button" id="wall-more"><span class="plus">+</span><b>Zie meer</b></button>
     </div>
-  </section>
-
-  <section class="wallbanner" aria-label="Community wall">
-    <img src="/photos/community-wall.webp" srcset="/photos/community-wall-sm.webp 480w, /photos/community-wall.webp 896w" sizes="(max-width:760px) 100vw, 40vw" alt="Een blikje Cloudly Strawberry Cloud voor een roze wall vol polaroids" loading="lazy" width="896" height="1200">
-    <div class="wb-tx"><b>Zo kan jouw Cloud-moment eruitzien</b><span>Post je foto, tag @drinkcloudly en wie weet hangt jouw blikje straks op onze wall, op de website en op onze socials.</span></div>
   </section>
 
   <section id="insturen">
