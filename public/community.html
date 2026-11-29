@@ -15,13 +15,7 @@
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit.woff" as="font" type="font/woff" crossorigin>
-<style>@font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}@font-face{font-family:"Nunito";src:url(/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}.wallbanner{display:grid;grid-template-columns:.8fr 1.2fr;align-items:stretch;background:#FFE3EC;border-radius:28px;overflow:hidden;margin:6px 0 24px;box-shadow:0 24px 50px -30px rgba(18,61,51,.35)}
-.wallbanner img{display:block;width:100%;height:100%;max-height:520px;object-fit:cover}
-.wallbanner .wb-tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px)}
-.wallbanner b{display:block;font:400 clamp(26px,3.5vw,40px)/1.12 var(--display);margin-bottom:12px}
-.wallbanner span{color:var(--soft);font-size:clamp(16px,1.6vw,18px);line-height:1.55}
-@media (max-width:760px){.wallbanner{grid-template-columns:1fr}.wallbanner img{max-height:380px;object-position:center 60%}}
-</style>
+<style>@font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}@font-face{font-family:"Nunito";src:url(/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}@media (max-width:760px){</style>
 <style>
 :root{--ink:#123D33;--soft:#4F6F66;--line:#D6E8E1;--sky:#EAF5FD;--pink:#FF4F98;--pink-d:#E8437A;--blush:#FFE3EE;--display:"Outfit",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -77,6 +71,8 @@ h2{font:400 clamp(30px,4.5vw,46px)/1.08 var(--display);letter-spacing:-.02em;mar
 .tile.more b{font:500 20px/1.1 var(--display)}
 .tile.more small{font:600 13px var(--body);color:var(--soft)}
 .tile.you{background:linear-gradient(165deg,#FF8DB9,#FF4F98);color:#fff;border:0;grid-column:span 2;grid-row:span 2;aspect-ratio:auto;gap:16px}
+.tile.ph{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;padding:0;overflow:hidden;border:0;background:#FFE3EC}
+.tile.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%}
 .tile.you svg{width:110px;height:66px}
 .tile.you b{font:400 clamp(26px,3.4vw,40px)/1.1 var(--display)}
 .tile.you small{font:600 15px var(--body);opacity:.95}
@@ -177,12 +173,9 @@ footer a{color:inherit}
   <section>
     <h2>The Cloudly Wall</h2>
     <p class="sub">Onze favoriete momenten van jullie, met jouw Cloud in beeld. Na de lancering vullen we de wall stap voor stap met jullie foto's.</p>
-    <div class="wallbanner">
-      <img src="/photos/community-wall.webp" srcset="/photos/community-wall-sm.webp 480w, /photos/community-wall.webp 896w" sizes="(max-width:760px) 100vw, 40vw" alt="Een blikje Cloudly Strawberry Cloud voor een roze wall vol polaroids" loading="lazy" width="896" height="1200">
-      <div class="wb-tx"><b>Zo kan jouw Cloud-moment eruitzien</b><span>Post je foto, tag @drinkcloudly en wie weet hangt jouw blikje straks op onze wall, op de website en op onze socials.</span></div>
-    </div>
     <div class="wall">
       <div class="tile you"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg><b>Jouw foto<br>kan hier staan</b><small>Tag @drinkcloudly of <a href="#insturen" style="color:inherit">stuur hem in</a></small></div>
+      <div class="tile ph"><img src="/photos/community-wall.webp" srcset="/photos/community-wall-sm.webp 480w, /photos/community-wall.webp 896w" sizes="(max-width:820px) 100vw, 50vw" alt="Een blikje Cloudly Strawberry Cloud voor een roze wall vol polaroids" loading="lazy" width="896" height="1200"></div>
       <div class="tile"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg>binnenkort</div>
       <div class="tile"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg>binnenkort</div>
       <div class="tile"><svg viewBox="0 0 100 60"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="#fff"/></svg>binnenkort</div>
