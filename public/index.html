@@ -117,6 +117,24 @@
 @media (max-width: 760px) { .stickycta { display: flex } }
 @media (prefers-reduced-motion: reduce) { .stickycta { transition: none } }
 body:has(.drawer:not([hidden])) .toast, body:has(.drawer:not([hidden])) .stickycta { display: none }
+
+.pdp .chips.size { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px }
+.pdp .chips.size button.pk { position: relative; display: grid; gap: 2px; justify-items: start; text-align: left; min-height: 0; padding: 16px 18px 14px; border-radius: 20px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease }
+.pdp .chips.size button.pk:hover { transform: translateY(-2px) }
+.pdp .chips.size button.pk[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 14px 30px -20px rgba(18,61,51,.5) }
+.pdp .pk .pkn { font: 500 20px/1.1 var(--display) }
+.pdp .pk .pkp { font: 800 17px var(--body) }
+.pdp .pk .pkc { font: 600 13px var(--body); color: var(--soft) }
+.pdp .pk .pkbadge { position: absolute; top: -11px; left: 14px; font: 800 11px/1 var(--body); color: #fff; background: #1F9D60; padding: 6px 9px; border-radius: 999px; box-shadow: 0 6px 14px -6px rgba(31,157,96,.6); white-space: nowrap }
+.drawer .sum .shipbar { display: block; margin: 4px 0 12px; font-size: 14px; font-weight: 700 }
+.drawer .sum .shipbar .tr { height: 8px; border-radius: 99px; background: #E3EEF6; overflow: hidden; margin-top: 8px }
+.drawer .sum .shipbar .tr i { display: block; height: 100%; background: linear-gradient(90deg, #6CC59A, #1F9D60); border-radius: inherit; transition: width .4s ease }
+.drawer .sum .shipbar.done { color: #1F7A4D }
+.upsell { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed #6CC59A; background: #F1FBF5; font: 700 14px var(--body); color: #17643F; cursor: pointer; text-align: left }
+.upsell b { white-space: nowrap; background: #1F9D60; color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px }
+.flycan { position: fixed; z-index: 60; pointer-events: none; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(18,61,51,.6); transition: transform .65s cubic-bezier(.5,-.3,.3,1), opacity .65s ease }
+.cart-open.bump { animation: cartbump .45s ease }
+@keyframes cartbump { 40% { transform: scale(1.15) } }
 </style>
 </head>
 <body>
@@ -879,7 +897,7 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
     peach: { name: 'Ice Cloud', base: '#EEF7FE', ink: '#0F2E4A', accent: '#5CC1FF', band: '#2F95E0', tint: '#E3F2FD', bg: '#CDE7FB',
       desc: 'The classic energy taste, ice cold and light. Sweet, tangy and a little fruity. Ice cold, light as a cloud.', ing: ['classic energy taste', 'ice cold', '80 mg caffeine', 'zero sugar'] },
     grapefruit: { name: 'Strawberry Cloud', base: '#FFF0F3', ink: '#3D1424', accent: '#FF5C7C', band: '#EE4B6A', tint: '#FFE8ED', bg: '#FFD9E1',
-      desc: 'Sweet, juicy strawberry. Pink, light and dreamy.', ing: ['strawberry', 'B-vitamins', '80 mg caffeine', 'zero sugar'] }
+      desc: 'Sweet, juicy strawberry. Pink, light and dreamy.', ing: ['strawberry', 'juicy', '80 mg caffeine', 'zero sugar'] }
   };
   const ORDER = ['grapefruit', 'peach', 'mint'];
   const TEASED = { peach: 2, mint: 3 };
@@ -940,7 +958,7 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
     const sec = document.createElement('section'); sec.className = 'band' + (i % 2 ? ' flip' : ''); sec.style.setProperty('--bg', f.bg);
     sec.setAttribute('aria-label', f.name);
     sec.innerHTML = '<div class="word" aria-hidden="true"></div><div class="in"><div class="canwrap"><div class="mover wait">' + canPic(k) + '</div></div>' +
-      '<div><div class="num">Our first Cloud · coming soon</div><h2></h2><p></p><div class="ing"></div><div class="perks"></div><p class="fine">Contains caffeine (32 mg/100 ml).</p><a class="btn" href="#shop">See packs &amp; prices ↓</a></div></div>';
+      '<div><div class="num">Our first Cloud · coming soon</div><h2></h2><p></p><div class="ing"></div><div class="perks"></div><p class="fine">Contains caffeine (32 mg/100 ml).</p><a class="btn" href="#shop">Reserve with 10% off</a></div></div>';
     sec.querySelector('.word').textContent = TEASED[k] ? '? · ? · ? · ? · ' : (f.name.split(' & ')[0] + ' · ').repeat(4);
     sec.querySelector('h2').textContent = TEASED[k] ? '??? Cloud' : f.name;
     sec.querySelector('p').textContent = TEASED[k] ? 'Still top secret. This one drops later, and the launch list hears it first.' : f.desc;
@@ -1139,7 +1157,7 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
   })();
 
   /* ---------- product page + bag ---------- */
-  const PDP = { flavor: 'grapefruit', size: 12, qty: 1, view: 'photo' }; const PACK = {};
+  const PDP = { flavor: 'grapefruit', size: 24, qty: 1, view: 'photo' }; const PACK = {};
   const VIEWS = [['photo', 'Product photo'], ['splash', 'Splash photo'], ['spin', '360° view'], ['pack', 'cans'], ['ingr', 'Ingredients']];
   const viewThumbs = k => VIEWS.map(v => '<button type="button" class="vt vt-' + v[0] + '" data-view="' + v[0] + '" aria-label="' + (v[0] === 'pack' ? PDP.size + ' ' + v[1] : v[1]) + '" aria-pressed="' + (PDP.view === v[0]) + '" style="--t:' + colorOf(k) + '">' + (v[0] === 'photo' ? '<img class="ph" src="/photos/strawberry-cloud-product-thumb.webp" alt="">' : v[0] === 'splash' ? '<img class="ph" src="/photos/splash-ice-sm.webp" alt="">' : v[0] === 'spin' ? '<img src="/photos/spin/thumb.webp" alt=""><b>360°</b>' : v[0] === 'ingr' ? '<span class="it"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-6-7-5-11 2 0 5 1 5 5 0-4 3-5 5-5 1 4-1 8-5 11z"/></svg><b>Ingredients</b></span>' : v[0] === 'pack' ? '<img class="ph" src="/photos/strawberry-cloud-12-pack-thumb.webp" alt="">' : v[0] === 'pack' ? '<span class="pk">' + canPic(k) + canPic(k) + canPic(k) + '</span><em>' + PDP.size + '-pack</em>' : canPic(k)) + '</button>').join('');
   const SIZES = { 12: 24.99, 24: 46.99 };
@@ -1270,7 +1288,7 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
       if (sec.dataset.k && sec.dataset.k !== k) { sec.classList.add('swap'); setTimeout(apply, 220); } else apply();
       sec.dataset.k = k; }
     document.getElementById('pdp-flavors').innerHTML = PDP_KEYS.map(t => '<button type="button" data-k="' + t + '" aria-pressed="' + (t === PDP.flavor) + '"><i style="--c:' + (t === 'mix' ? 'conic-gradient(' + FL.grapefruit.band + ' 0 33%,' + FL.peach.band + ' 0 66%,' + FL.mint.band + ' 0)' : FL[t].band) + '"></i>' + nameOf(t) + '</button>').join('') + [2, 3].map(n => '<span class="soonchip" aria-disabled="true" title="Secret flavor, coming soon"><i>?</i>??? Cloud<em>soon</em></span>').join('');
-    document.getElementById('pdp-sizes').innerHTML = Object.keys(SIZES).map(n => '<button type="button" data-n="' + n + '" aria-pressed="' + (+n === PDP.size) + '"' + (+n === 24 ? ' class="fs"' : '') + '>' + n + ' cans' + (+n === 24 ? '<span class="fsbadge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>Free shipping</span>' : '') + '</button>').join('');
+    document.getElementById('pdp-sizes').innerHTML = Object.keys(SIZES).map(n => { const big = +n === 24; return '<button type="button" class="pk' + (big ? ' best' : '') + '" data-n="' + n + '" aria-pressed="' + (+n === PDP.size) + '">' + (big ? '<span class="pkbadge">Best value · free shipping</span>' : '') + '<b class="pkn">' + n + ' cans</b><span class="pkp">' + eur(SIZES[n]) + '</span><span class="pkc">' + eur(SIZES[n] / n) + ' per can' + (big ? '' : ' · + shipping') + '</span></button>'; }).join('');
     const base = SIZES[PDP.size];
     document.getElementById('pr-once').textContent = eur(base);
     document.getElementById('pr-sub').innerHTML = '<s>' + eur(base) + '</s>' + eur(base * .85);
@@ -1300,8 +1318,15 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
     const id = PDP.flavor + '-' + PDP.size + (sub ? '-sub-' + freq : '');
     const ex = BAG.find(x => x.id === id);
     if (ex) ex.qty += PDP.qty; else BAG.push({ id, k: PDP.flavor, size: PDP.size, sub, freq: sub ? freq : null, qty: PDP.qty, price: SIZES[PDP.size] * (sub ? .85 : 1) });
-    const c = document.getElementById('cart-open'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
-    openBag();
+    const c = document.getElementById('cart-open');
+    const src = document.querySelector('#pdp-main img, #pdp-main canvas, #pdp-main svg'), cart = document.getElementById('cart-open');
+    if (src && cart && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const a = src.getBoundingClientRect(), z = cart.getBoundingClientRect(), f = document.createElement('div'); f.className = 'flycan';
+      const im = src.tagName === 'IMG' ? src.cloneNode() : null; if (im) { im.style.cssText = 'width:100%;height:100%;object-fit:cover'; f.appendChild(im); } else f.style.background = '#FFD3E4';
+      const w = Math.min(160, a.width * .4), h = w * 1.2; f.style.cssText += ';left:' + (a.left + a.width / 2 - w / 2) + 'px;top:' + (a.top + a.height / 2 - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px';
+      document.body.appendChild(f); requestAnimationFrame(() => { f.style.transform = 'translate(' + (z.left + z.width / 2 - (a.left + a.width / 2)) + 'px,' + (z.top + z.height / 2 - (a.top + a.height / 2)) + 'px) scale(.15)'; f.style.opacity = '.4'; });
+      setTimeout(() => { f.remove(); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); openBag(); }, 650);
+    } else openBag();
   };
   function renderBag() {
     const items = BAG.reduce((a, x) => a + x.qty, 0);
@@ -1310,8 +1335,11 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
     if (!BAG.length) { lines.innerHTML = '<p class="empty">Your bag is empty.</p>'; sum.innerHTML = ''; document.getElementById('bag-wait').hidden = true; return; }
     lines.innerHTML = BAG.map((x, i) => '<div class="line"><div class="mini" style="background:' + colorOf(x.k) + '">' + canPic(cansOf(x.k)[0]) + '</div><div><b>' + nameOf(x.k) + '</b><small>' + x.size + ' cans' + (x.sub ? ' · ' + FREQ[x.freq] : '') + ' · ' + eur(x.price) + '</small></div><div class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Less">−</button><span>' + x.qty + '</span><button type="button" data-i="' + i + '" data-d="1" aria-label="More">+</button></div></div>').join('');
     const sub = BAG.reduce((a, x) => a + x.qty * x.price, 0), ship = sub >= FREE_FROM ? 0 : SHIP;
-    sum.innerHTML = '<div><span>Subtotal</span><span>' + eur(sub) + '</span></div><div><span>Shipping (NL)</span><span>' + (ship ? eur(ship) : 'Free') + '</span></div>' + (ship ? '<div style="font-size:13px;color:var(--soft)"><span>Add ' + eur(FREE_FROM - sub) + ' for free shipping</span></div>' : '') + '<div class="tot"><span>Total</span><span>' + eur(sub + ship) + '</span></div>';
+    const need = Math.max(0, FREE_FROM - sub), has12 = BAG.some(x => x.size === 12);
+    const bar = '<div class="shipbar' + (need ? '' : ' done') + '">' + (need ? 'You are ' + eur(need) + ' away from free shipping' : 'You get free shipping') + '<div class="tr"><i style="width:' + Math.min(100, sub / FREE_FROM * 100) + '%"></i></div></div>' + (need && has12 ? '<button type="button" class="upsell" id="up24">Switch to 24 cans and ship for free<b>Switch</b></button>' : '');
+    sum.innerHTML = bar + '<div><span>Subtotal</span><span>' + eur(sub) + '</span></div><div><span>Shipping (NL)</span><span>' + (ship ? eur(ship) : 'Free') + '</span></div>' + '<div class="tot"><span>Total</span><span>' + eur(sub + ship) + '</span></div>';
     document.getElementById('bag-wait').hidden = false;
+    const up = document.getElementById('up24'); if (up) up.onclick = () => { BAG.forEach(x => { if (x.size === 12) { x.size = 24; x.price = SIZES[24] * (x.sub ? .85 : 1); x.id = x.id.replace('-12', '-24'); } }); const m = {}; for (let i = BAG.length - 1; i >= 0; i--) { const x = BAG[i]; if (m[x.id]) { m[x.id].qty += x.qty; BAG.splice(i, 1); } else m[x.id] = x; } renderBag(); };
     const bf = document.querySelector('#bag-wait form'); if (bf) bf.dataset.source = ('bag:' + BAG.map(x => x.id + 'x' + x.qty).join(',')).slice(0, 40);
   }
   document.getElementById('lines').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const x = BAG[+b.dataset.i]; x.qty += +b.dataset.d; if (x.qty <= 0) BAG.splice(+b.dataset.i, 1); renderBag(); });
