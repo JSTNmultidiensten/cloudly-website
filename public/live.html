@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#E6F2FC">
 <title>Cloudly · Live verkoop</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');try{if(t)localStorage.setItem('cloudly-live-theme',t);else t=localStorage.getItem('cloudly-live-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||'nacht')})()</script>
 <style>
 @font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}
-:root{--bg:#E6F2FC;--panel:rgba(255,255,255,.84);--line:rgba(15,42,68,.07);--ink:#0F2A44;--soft:#5B6B80;--dim:#8794A6;--pink:#E5487F;--pink2:#C23466;--sky:#4A9FD8;--mint:#3F9A80;--sun:#B9873A}
+:root{--mapdot:rgba(15,42,68,.13);--mapline:rgba(15,42,68,.12);--ring:#fff;--bg:#E6F2FC;--panel:rgba(255,255,255,.84);--line:rgba(15,42,68,.07);--ink:#0F2A44;--soft:#5B6B80;--dim:#8794A6;--pink:#E5487F;--pink2:#C23466;--sky:#4A9FD8;--mint:#3F9A80;--sun:#B9873A}
 *{box-sizing:border-box}
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .sky svg{position:absolute;left:0;fill:#fff;filter:blur(10px);animation:drift linear infinite}
@@ -96,6 +97,25 @@ main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax
 .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .err{color:#C62F4C;font-size:13px;min-height:1em}
 .sound{position:fixed;right:24px;bottom:22px;z-index:5}
+
+/* ---- kleurthema's: ?theme=nacht | lucht | roze ---- */
+html[data-theme=nacht]{--bg:#0B1730;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--ink:#F3F6FC;--soft:#A7B4CC;--dim:#7D8BA6;--pink:#FF6FA3;--pink2:#FF9CC2;--sky:#7CC3F5;--mint:#6FD4B0;--mapdot:rgba(167,200,240,.22);--mapline:rgba(255,255,255,.14);--ring:#0B1730}
+html[data-theme=nacht],html[data-theme=nacht] body{background-image:linear-gradient(170deg,#0A1530 0%,#13244A 55%,#2A2350 100%)}
+html[data-theme=nacht] .sky svg{opacity:.08!important}
+html[data-theme=nacht] .card,html[data-theme=nacht] .stat{box-shadow:none}
+html[data-theme=nacht] .hbtn:not(.primary),html[data-theme=nacht] .live{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none}
+html[data-theme=nacht] .live{color:var(--pink2)}
+html[data-theme=nacht] .demo{background:rgba(255,255,255,.06);color:var(--soft);border-color:rgba(255,255,255,.12)}
+html[data-theme=nacht] .feed li{border-bottom-color:rgba(255,255,255,.07)}html[data-theme=nacht] .feed li.fresh{background:rgba(255,111,163,.14)}
+html[data-theme=nacht] .chan s{background:rgba(255,255,255,.08)}
+html[data-theme=nacht] .tag{border-left-color:rgba(255,255,255,.2)}
+html[data-theme=lucht]{--panel:rgba(201,228,250,.55);--line:rgba(255,255,255,.55);--mapdot:rgba(15,42,68,.16);--ring:#DCEEFB}
+html[data-theme=lucht],html[data-theme=lucht] body{background-image:linear-gradient(170deg,#8FCBF5 0%,#B9DFFA 45%,#DCEBFA 75%,#F3DDEA 100%)}
+html[data-theme=lucht] .hbtn:not(.primary),html[data-theme=lucht] .live{background:rgba(255,255,255,.55)}
+html[data-theme=lucht] .feed li.fresh{background:rgba(255,255,255,.45)}
+html[data-theme=roze]{--panel:rgba(252,226,236,.62);--line:rgba(255,255,255,.6);--soft:#6B5A6E;--mapdot:rgba(120,40,80,.14);--ring:#FCE6EE}
+html[data-theme=roze],html[data-theme=roze] body{background-image:linear-gradient(170deg,#F9CFE0 0%,#FBE3EC 50%,#E3EEFB 100%)}
+html[data-theme=roze] .hbtn:not(.primary),html[data-theme=roze] .live{background:rgba(255,255,255,.55)}
 @media (max-width:1100px){
   body{overflow:auto}.app{height:auto;padding:16px}
   html,body{height:auto;min-height:100%}
@@ -214,7 +234,7 @@ main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax
 
   const CLOUD = 'M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z';
   const CLOUD2D = typeof Path2D !== 'undefined' ? new Path2D(CLOUD) : null;
-  function cloudAt(x, y, w, col) { if (!CLOUD2D) return; const sc = w / 86; ctx.save(); ctx.translate(x - 47 * sc, y - 32 * sc); ctx.scale(sc, sc); ctx.shadowColor = 'rgba(15,42,68,.18)'; ctx.shadowBlur = 10; ctx.fillStyle = col; ctx.fill(CLOUD2D); ctx.shadowBlur = 0; ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke(CLOUD2D); ctx.restore(); }
+  function cloudAt(x, y, w, col) { if (!CLOUD2D) return; const sc = w / 86; ctx.save(); ctx.translate(x - 47 * sc, y - 32 * sc); ctx.scale(sc, sc); ctx.shadowColor = 'rgba(15,42,68,.18)'; ctx.shadowBlur = 10; ctx.fillStyle = col; ctx.fill(CLOUD2D); ctx.shadowBlur = 0; ctx.lineWidth = 6; ctx.strokeStyle = TH.ring || '#fff'; ctx.stroke(CLOUD2D); ctx.restore(); }
   // Same prices as the shop on drinkcloudly.com
   const PRICES = { 12: 24.99, 24: 46.99 }, SUB_OFF = 0.15, DEPOSIT = 0.15, SHIP = 4.95, FREE_FROM = 40, WHOLESALE = 1.40;
   const eur = (n, dec) => '€' + Number(n || 0).toLocaleString('nl-NL', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
@@ -244,14 +264,17 @@ main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax
 
   // ---------- map
   const cv = $('map'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, DPR = 1, proj = null, dots = [];
+  let W = 0, H = 0, DPR = 1, proj = null, dots = [], base = null;
   const arcs = [], pulses = [];
   function inPoly(x, y, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
   function onLand(lon, lat) {
     if (ISLANDS.some(([x, y, rx, ry]) => ((lon - x) / rx) ** 2 + ((lat - y) / ry) ** 2 <= 1)) return true;
     return inPoly(lon, lat, NL) && !WATER.some(w => inPoly(lon, lat, w));
   }
+  let TH = {};
+  function readTheme() { const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim(); TH = { dot: g('--mapdot'), text: g('--ink'), line: g('--mapline'), ring: g('--ring') }; }
   function layout() {
+    readTheme();
     const r = cv.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     const k = Math.cos(52.2 * Math.PI / 180), lon0 = 3.3, lon1 = 7.3, lat0 = 50.7, lat1 = 53.6;
@@ -259,33 +282,35 @@ main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax
     const s = Math.min((W - pad * 2) / gw, (H - pad * 2 - 30) / gh);
     const ox = (W - gw * s) / 2, oy = (H - gh * s) / 2 + 12;
     proj = (lat, lon) => [ox + (lon - lon0) * k * s, oy + (lat1 - lat) * s];
-    const step = Math.max(7, Math.min(13, s * 0.055)); dots = [];
-    for (let y = oy; y < oy + gh * s; y += step) for (let x = ox; x < ox + gw * s; x += step) {
+    const step = Math.max(11, Math.min(18, s * 0.075)); dots = []; let row = 0;
+    for (let y = oy; y < oy + gh * s; y += step * 0.8, row++) for (let x = ox + (row % 2 ? step / 2 : 0); x < ox + gw * s; x += step) {
       const lon = lon0 + (x - ox) / (k * s), lat = lat1 - (y - oy) / s;
       if (onLand(lon, lat)) dots.push([x, y]);
     }
     dots.step = step;
+    base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+    const b = base.getContext('2d'); b.setTransform(DPR, 0, 0, DPR, 0, 0); b.fillStyle = TH.dot;
+    const cw = step * 0.7, sc = cw / 86;
+    for (const [x, y] of dots) { b.save(); b.translate(x - 47 * sc, y - 32 * sc); b.scale(sc, sc); b.fill(CLOUD2D); b.restore(); }
   }
   const cityStats = () => { const m = new Map(); for (const s of sales) { const [la, lo] = geo(s); const k = la.toFixed(2) + ',' + lo.toFixed(2); const v = m.get(k) || { la, lo, n: 0, ch: s.channel }; v.n++; v.ch = s.channel; m.set(k, v); } return m; };
   let cityCache = new Map();
   function draw(t) {
     if (!proj) return;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-    const r = dots.step * 0.26;
-    ctx.fillStyle = 'rgba(15,42,68,.13)';
-    for (const [x, y] of dots) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+    if (base) ctx.drawImage(base, 0, 0, W, H);
     // cities that already ordered
     for (const v of cityCache.values()) {
       const [x, y] = proj(v.la, v.lo), rr = 2.5 + Math.min(9, Math.sqrt(v.n) * 2.2), col = (CH[v.ch] || CH.overig).col;
       const g = ctx.createRadialGradient(x, y, 0, x, y, rr * 3); g.addColorStop(0, col + 'AA'); g.addColorStop(1, col + '00');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr * 3, 0, 6.283); ctx.fill();
-      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, rr * 0.55, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      cloudAt(x, y, 10 + rr * 1.1, col);
     }
     // warehouse
     const [hx, hy] = proj(HQ.lat, HQ.lon), pr = 6 + 3 * Math.sin(t / 500);
     ctx.strokeStyle = 'rgba(229,72,127,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, pr + 8, 0, 6.283); ctx.stroke();
     cloudAt(hx, hy, 20, '#E5487F');
-    ctx.font = '600 13px Outfit, sans-serif'; ctx.fillStyle = '#0F2A44'; ctx.fillText('Cloudly · Groningen', hx + 20, hy - 12);
+    ctx.font = '600 13px Outfit, sans-serif'; ctx.fillStyle = TH.text; ctx.fillText('Cloudly · Groningen', hx + 20, hy - 12);
     // arcs
     for (let i = arcs.length - 1; i >= 0; i--) {
       const a = arcs[i], p = Math.min(1, (t - a.t0) / 1900);
@@ -302,15 +327,15 @@ main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax
         ctx.strokeStyle = a.col + Math.round(255 * fade * (k2 / N)).toString(16).padStart(2, '0');
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
       }
-      ctx.strokeStyle = 'rgba(15,42,68,' + 0.1 * fade + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
-      if (p < 1) { const [cx, cy] = pt(p); ctx.fillStyle = a.col; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 6.283); ctx.fill(); }
+      ctx.strokeStyle = TH.line; ctx.globalAlpha = fade; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke(); ctx.globalAlpha = 1;
+      if (p < 1) { const [cx, cy] = pt(p); cloudAt(cx, cy, 16, a.col); }
       else if (!a.hit) { a.hit = true; pulses.push({ x: x1, y: y1, t0: t, col: a.col, label: a.label }); }
     }
     for (let i = pulses.length - 1; i >= 0; i--) {
       const q = pulses[i], u = (t - q.t0) / 2600; if (u > 1) { pulses.splice(i, 1); continue; }
       ctx.strokeStyle = q.col; ctx.globalAlpha = 1 - u; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(q.x, q.y, 6 + u * 46, 0, 6.283); ctx.stroke();
-      ctx.font = '600 14px Outfit, sans-serif'; ctx.fillStyle = '#0F2A44'; ctx.fillText(q.label, q.x + 12, q.y - 12 - u * 8);
+      ctx.font = '600 14px Outfit, sans-serif'; ctx.fillStyle = TH.text; ctx.fillText(q.label, q.x + 12, q.y - 12 - u * 8);
       ctx.globalAlpha = 1;
     }
   }
