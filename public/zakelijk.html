@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zakelijk bestellen · Cloudly</title>
+<meta name="description" content="Cloudly Strawberry Cloud in je zaak, café, lunchroom of sportschool. Vraag een offerte aan en word launch partner in Groningen.">
+<link rel="canonical" href="https://drinkcloudly.com/zakelijk">
+<meta property="og:title" content="Zakelijk bestellen · Cloudly">
+<meta property="og:description" content="Cloudly in je zaak? Vraag een offerte aan.">
+<meta property="og:image" content="https://drinkcloudly.com/og-image.jpg">
+<meta name="theme-color" content="#BFDDF5">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/outfit.woff" as="font" type="font/woff" crossorigin>
+<style>@font-face{font-family:"Outfit";src:url(/fonts/outfit.woff) format("woff");font-weight:100 900;font-display:swap}@font-face{font-family:"Nunito";src:url(/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}@media (max-width:760px){</style>
+<style>
+:root{--ink:#123D33;--soft:#4F6F66;--line:#D6E8E1;--sky:#EAF5FD;--pink:#FF4F98;--pink-d:#E8437A;--blush:#FFE3EE;--display:"Outfit",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#9FD3FA 0,#DCEEFB 420px,#FFF3F8 1100px,#FFF7FA 100%);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin:0 auto;padding:22px 20px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:400 26px/1 var(--display);text-decoration:none;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);text-decoration:none;border-radius:999px;padding:12px 20px;transition:transform .2s ease,box-shadow .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.pill.ink{background:var(--ink);color:#fff}
+.pill.pink{background:var(--pink);color:#fff;box-shadow:0 12px 24px -12px rgba(232,67,122,.7)}
+.pill.ghost{background:#fff;border:1.5px solid var(--line)}
+header .pill{padding:9px 15px;font-size:14px;white-space:nowrap}
+@media (max-width:480px){header .back-l{display:none}}
+main{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:24px 0 40px}
+.hero h1{font:300 clamp(46px,8vw,92px)/.98 var(--display);letter-spacing:-.03em;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--pink-d)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:30em;margin:0 0 24px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.handle{display:inline-block;font:700 15px var(--body);background:#fff;border-radius:999px;padding:6px 14px;margin-bottom:18px;box-shadow:0 8px 20px -14px rgba(18,61,51,.4)}
+.canwrap{position:relative;display:flex;justify-content:center}
+.canwrap img{position:relative;z-index:2;width:min(260px,62vw);height:auto;filter:drop-shadow(0 30px 40px rgba(18,61,51,.25));animation:float 6s ease-in-out infinite}
+.canwrap .polaroid{position:absolute;z-index:1;width:150px;height:170px;background:#fff;border-radius:10px;padding:10px 10px 34px;box-shadow:0 20px 40px -24px rgba(18,61,51,.45)}
+.canwrap .polaroid i{display:block;width:100%;height:100%;border-radius:6px;background:linear-gradient(160deg,#BFE3FF,#FFD3E4)}
+.canwrap .p1{left:2%;top:12%;transform:rotate(-9deg)}
+.canwrap .p2{right:0;bottom:6%;transform:rotate(8deg)}
+.canwrap .polaroid b{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 12px var(--body);color:var(--soft)}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* steps */
+section{margin:20px 0 56px}
+h2{font:400 clamp(30px,4.5vw,46px)/1.08 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 26px;max-width:36em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:28px;padding:26px 24px;box-shadow:0 30px 60px -44px rgba(18,61,51,.45);position:relative}
+.step .ic{width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin-bottom:16px}
+.step .ic svg{width:32px;height:32px}
+.step h3{font:500 22px/1.2 var(--display);margin:0 0 6px}
+.step p{margin:0;color:var(--soft);font-size:16px}
+.step::after{counter-increment:s;content:counter(s);position:absolute;top:20px;right:24px;font:300 44px/1 var(--display);color:#E7F1EE}
+
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px}
+.tile{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(165deg,#CDEAFF 0,#FFE3EE 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--soft);font:600 14px var(--body);border:2px dashed rgba(255,255,255,.9);padding:14px}
+.tile svg{width:54px;height:33px;opacity:.85}
+.tile.more{font:inherit;cursor:pointer;width:100%;background:#fff;border:2px solid #FFD0E2;color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.tile.more:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(232,67,122,.6)}
+.tile.more .plus{width:64px;height:64px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:300 44px/1 var(--display)}
+.tile.more b{font:500 20px/1.1 var(--display)}
+.tile.more small{font:600 13px var(--body);color:var(--soft)}
+.tile.you{background:linear-gradient(165deg,#FF8DB9,#FF4F98);color:#fff;border:0;grid-column:span 2;grid-row:span 2;aspect-ratio:auto;gap:16px}
+.tile[hidden]{display:none}
+.tile.ph{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;padding:0;overflow:hidden;border:0;background:#FFE3EC}
+.tile.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.tile.you svg{width:110px;height:66px}
+.tile.you b{font:400 clamp(26px,3.4vw,40px)/1.1 var(--display)}
+.tile.you small{font:600 15px var(--body);opacity:.95}
+
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border-radius:28px;padding:28px 26px;box-shadow:0 30px 60px -44px rgba(18,61,51,.45)}
+.box h3{font:500 22px/1.2 var(--display);margin:0 0 10px}
+ul{margin:0;padding-left:1.2em} li{margin:7px 0} li::marker{color:var(--pink-d);font-weight:700}
+details{background:#fff;border-radius:20px;padding:16px 20px;margin:0 0 10px;box-shadow:0 20px 40px -36px rgba(18,61,51,.45)}
+summary{cursor:pointer;font:600 17px var(--body);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font:300 26px/1 var(--display);color:var(--pink-d)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+.end{background:linear-gradient(135deg,#FF6FA8,#FF4F98);border-radius:32px;padding:clamp(28px,5vw,48px);color:#fff;text-align:center}
+.end h2{color:#fff}
+.end p{margin:0 auto 22px;max-width:30em;opacity:.95}
+.end .pill.ghost{border:0;color:var(--pink-d)}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:inherit}
+@media (max-width:820px){.wall{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;text-align:left}.canwrap{order:-1;min-height:0;padding:6px 0}.canwrap img{width:170px}.canwrap .polaroid{width:110px;height:126px}.canwrap .p1{left:8%}.canwrap .p2{right:6%}.steps,.rules{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* send your photo */
+.send{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;background:#fff;border-radius:32px;padding:clamp(20px,4vw,34px);box-shadow:0 30px 60px -44px rgba(18,61,51,.45)}
+.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:260px;border:2px dashed #F7B6D0;border-radius:24px;background:var(--blush);cursor:pointer;overflow:hidden;padding:20px}
+.drop:hover,.drop.over{border-color:var(--pink)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ic{width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin:0 auto 12px}
+.drop b{display:block;font:500 20px/1.2 var(--display)}
+.drop small{color:var(--soft)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .chg{position:absolute;right:12px;bottom:12px;z-index:2;background:#fff;border-radius:999px;padding:6px 12px;font:700 13px var(--body);box-shadow:0 8px 20px -12px rgba(18,61,51,.5)}
+.fields{display:grid;gap:12px;align-content:start}
+.fields label.f{display:grid;gap:4px;font:700 14px var(--body)}
+.fields label.f span{font-weight:400;color:var(--soft)}
+.fields textarea{font:400 16px var(--body);padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);resize:vertical;min-height:84px}
+.fields .cnt{justify-self:end;font:400 12px var(--body);color:var(--soft);margin-top:-2px}
+.fields input[type=text],.fields input[type=email]{font:400 16px var(--body);padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.fields input:focus,.fields textarea:focus{outline:none;border-color:var(--pink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--soft)}
+.chk input{margin:3px 0 0;width:18px;height:18px;accent-color:#E8437A;flex:none}
+.send button.pill{border:0;cursor:pointer;justify-self:start;font-size:16px;padding:14px 24px}
+.send button[disabled]{opacity:.6;cursor:wait}
+.send .msg{font:600 15px var(--body);margin:0}
+.send .msg.err{color:#C0392B}
+.send .done{grid-column:1/-1;text-align:center;padding:30px 10px}
+.send .done b{display:block;font:400 clamp(26px,3.5vw,36px)/1.15 var(--display);margin-bottom:6px}
+@media (max-width:760px){.send{grid-template-columns:1fr}.drop{min-height:220px}}
+
+/* zakelijk */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why .box h3{font-size:20px}
+.why .box p{margin:0;color:var(--soft);font-size:16px}
+.lp{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;background:linear-gradient(135deg,#FFE3EE,#DCEEFB);border-radius:32px;padding:clamp(24px,4vw,40px)}
+.lp h2{margin-bottom:8px}
+.lp ul{color:var(--ink)}
+.lp-ph{margin:0;justify-self:center;width:min(300px,100%);aspect-ratio:3/4;border-radius:24px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(18,61,51,.45)}
+.lp-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% center}
+.qform{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border-radius:32px;padding:clamp(20px,4vw,34px);box-shadow:0 30px 60px -44px rgba(18,61,51,.45)}
+.qform .full{grid-column:1/-1}
+.qform label.f{display:grid;gap:4px;font:700 14px var(--body)}
+.qform label.f span{font-weight:400;color:var(--soft)}
+.qform input[type=text],.qform input[type=email],.qform input[type=tel],.qform select,.qform textarea{font:400 16px var(--body);padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.qform textarea{resize:vertical;min-height:96px}
+.qform input:focus,.qform select:focus,.qform textarea:focus{outline:none;border-color:var(--pink)}
+.qform button.pill{border:0;cursor:pointer;justify-self:start;font-size:16px;padding:14px 24px}
+.qform button[disabled]{opacity:.6;cursor:wait}
+.qform .msg{font:600 15px var(--body);margin:0}
+.qform .msg.err{color:#C0392B}
+.qform .done{grid-column:1/-1;text-align:center;padding:30px 10px}
+.qform .done b{display:block;font:400 clamp(26px,3.5vw,36px)/1.15 var(--display);margin-bottom:6px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.hero .canwrap img{width:150px!important}}
+@media (max-width:760px){.lp{grid-template-columns:1fr}.lp-ph{order:-1;width:100%;aspect-ratio:4/3}.qform{grid-template-columns:1fr}.why{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="Cloudly home"><svg width="40" height="24" viewBox="0 0 100 60" aria-hidden="true"><path d="M22 54 C10 54 4 46 4 38 C4 29 11 23 19 23 C21 12 30 5 41 5 C53 5 62 13 64 24 C66 23 68 23 70 23 C81 23 90 31 90 41 C90 49 85 54 77 54 Z" fill="none" stroke="#123D33" stroke-width="5" stroke-linejoin="round"/></svg>cloudly</a>
+  <span style="display:flex;gap:8px"><a class="pill ghost back-l" href="/">Terug naar Cloudly</a><a class="pill ink" href="#aanvraag">Offerte aanvragen</a></span>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <span class="handle">Voor winkels, horeca en sportscholen</span>
+      <h1>Cloudly in<br><em>jouw zaak.</em></h1>
+      <p class="lead">Een licht bruisend energiedrankje zonder suiker, in een roze blik dat opvalt in elke koeling. Gemaakt in Nederland, opgezet in Groningen. Vraag een offerte aan en we nemen persoonlijk contact met je op.</p>
+      <div class="ctas">
+        <a class="pill pink" href="#aanvraag">Offerte aanvragen</a>
+        <a class="pill ghost" href="mailto:hello@drinkcloudly.com">Mail ons</a>
+      </div>
+    </div>
+    <div class="canwrap" aria-hidden="true">
+      <img src="/photos/strawberry-cloud-can.webp?v=4" alt="" width="400" height="900">
+    </div>
+  </div>
+
+  <section>
+    <h2>Waarom Cloudly in je koeling</h2>
+    <p class="sub">Energiedrankjes zijn bijna allemaal zwart, groen en zwaar. Cloudly is het lichte alternatief, vooral voor vrouwen, maar net zo goed voor mannen.</p>
+    <div class="why">
+      <div class="box"><h3>Valt op</h3><p>Een zacht roze blik tussen de donkere merken. Klanten pakken hem omdat hij anders is.</p></div>
+      <div class="box"><h3>Zonder suiker</h3><p>0 g suiker, minder dan 10 kcal per blik, natuurlijke cafeïne en B-vitamines.</p></div>
+      <div class="box"><h3>Lokaal merk</h3><p>Opgezet in Groningen. Een verhaal dat je klanten graag horen en dat je samen met ons deelt.</p></div>
+      <div class="box"><h3>Persoonlijk</h3><p>Geen tussenhandel. Je bestelt direct bij ons en we leveren zelf in en rond Groningen.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Zo werkt het</h2>
+    <p class="sub">Simpel en persoonlijk, zonder ingewikkelde contracten.</p>
+    <div class="steps">
+      <div class="step"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h14l4 4v18H7z"/><path d="M11 14h10M11 19h10M11 24h6"/></svg></div><h3>Aanvraag</h3><p>Vul het formulier in met je zaak en hoeveel je ongeveer denkt af te nemen.</p></div>
+      <div class="step"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h22v15H5z"/><path d="M5 10l11 8 11-8"/></svg></div><h3>Offerte</h3><p>Je krijgt een offerte op maat met prijs per tray, levering en voorwaarden.</p></div>
+      <div class="step"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg></div><h3>Levering</h3><p>Akkoord? Dan leveren we je blikken, gekoeld serveren en klaar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lp">
+      <div>
+        <h2>Word launch partner</h2>
+        <p class="sub" style="margin-bottom:16px">Voor de lancering zoeken we een klein aantal Groningse zaken die Cloudly als eerste verkopen.</p>
+        <ul>
+          <li>Een introductieprijs voor de eerste productie</li>
+          <li>Als eerste in de stad met Cloudly in je koeling</li>
+          <li>Je zaak genoemd op onze website en socials bij de lancering</li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="pill pink" href="#aanvraag">Ik wil launch partner worden</a></p>
+      </div>
+      <figure class="lp-ph"><img src="/photos/shop-fridge-sm.webp" srcset="/photos/shop-fridge-sm.webp 480w, /photos/shop-fridge.webp 848w" sizes="(max-width:760px) 90vw, 30vw" alt="Een koude Cloudly uit de koeling pakken" loading="lazy" width="848" height="1264"></figure>
+    </div>
+  </section>
+
+  <section id="aanvraag">
+    <h2>Offerte aanvragen</h2>
+    <p class="sub">Vul je gegevens in, dan nemen we persoonlijk contact met je op. Je zit nergens aan vast.</p>
+    <form class="qform" id="q-form" novalidate>
+      <label class="f">Naam van je zaak<input type="text" name="company" maxlength="120" autocomplete="organization" required></label>
+      <label class="f">Contactpersoon<input type="text" name="name" maxlength="80" autocomplete="name" required></label>
+      <label class="f">E-mail<input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+      <label class="f">Telefoon (optioneel)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+      <label class="f">Plaats<input type="text" name="city" maxlength="60" autocomplete="address-level2" required></label>
+      <label class="f">Soort zaak<select name="type" required><option value="">Kies…</option><option>Café of bar</option><option>Lunchroom of koffiezaak</option><option>Sportschool</option><option>Winkel of supermarkt</option><option>Kantoor of bedrijf</option><option>Evenement</option><option>Anders</option></select></label>
+      <label class="f">Verwachte afname per maand<select name="volume"><option value="">Weet ik nog niet</option><option>1 tot 2 trays</option><option>3 tot 5 trays</option><option>6 tot 10 trays</option><option>Meer dan 10 trays</option></select></label>
+      <label class="f">Interesse in<select name="interest"><option>Launch partner worden</option><option>Gewoon inkopen</option><option>Eerst proeven</option></select></label>
+      <label class="f full">Bericht (optioneel)<textarea name="message" maxlength="1000" rows="4"></textarea></label>
+      <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="full" style="display:grid;gap:10px">
+        <button class="pill pink" type="submit" id="q-btn">Verstuur aanvraag</button>
+        <p class="msg" id="q-msg" role="status" aria-live="polite"></p>
+        <p style="margin:0;font-size:14px;line-height:1.45;color:var(--soft)">We gebruiken je gegevens alleen om contact met je op te nemen over je aanvraag. Lees meer in onze <a href="/privacy-nl">privacyverklaring</a>.</p>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Vragen</h2>
+    <details><summary>Hoeveel blikjes zitten er in een tray?</summary><p>Dat staat in je offerte, samen met de prijs per tray en de levering. De minimale afname spreken we samen af.</p></details>
+    <details><summary>Leveren jullie ook buiten Groningen?</summary><p>We beginnen in en rond Groningen. Zit je ergens anders? Vraag het gerust aan, dan kijken we wat mogelijk is.</p></details>
+    <details><summary>Kan ik eerst proeven?</summary><p>Ja. Kies bij "Interesse in" voor "Eerst proeven", dan nemen we contact met je op zodra de eerste blikjes er zijn.</p></details>
+    <details><summary>Hoe zit het met statiegeld?</summary><p>Op elk blik zit €0,15 statiegeld. Dat staat apart op je factuur en reken je door aan je klant.</p></details>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Cloudly · KvK 95416137 · Groningen</span>
+  <span><a href="/algemene-voorwaarden">Voorwaarden</a> · <a href="/privacy-nl">Privacy</a> · <a href="mailto:hello@drinkcloudly.com">hello@drinkcloudly.com</a></span>
+</footer>
+<script>
+(function(){var f=document.getElementById('q-form');if(!f)return;var btn=document.getElementById('q-btn'),msg=document.getElementById('q-msg');
+function say(t,e){msg.textContent=t;msg.className='msg'+(e?' err':'');}
+f.addEventListener('submit',function(ev){ev.preventDefault();say('');
+var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+if(!d.company||!d.name||!d.city||!d.type){say('Vul je zaak, naam, plaats en soort zaak in.',1);return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email||'')){say('Dit e-mailadres klopt niet.',1);return;}
+btn.disabled=true;btn.textContent='Versturen…';
+fetch('/api/zakelijk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {ok:false};});}).then(function(j){
+if(j&&j.ok){f.innerHTML='<div class="done"><b>Bedankt, we hebben je aanvraag!</b><p style="margin:0;color:var(--soft)">We nemen persoonlijk contact met je op via '+(d.email.replace(/[<>&"]/g,''))+'.</p></div>';}
+else{btn.disabled=false;btn.textContent='Verstuur aanvraag';say('Er ging iets mis. Probeer het opnieuw of mail naar hello@drinkcloudly.com.',1);}
+}).catch(function(){btn.disabled=false;btn.textContent='Verstuur aanvraag';say('Er ging iets mis. Probeer het opnieuw of mail naar hello@drinkcloudly.com.',1);});});})();
+</script>
+</body>
+</html>
