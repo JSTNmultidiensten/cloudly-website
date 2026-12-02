@@ -1170,8 +1170,8 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
   })();
 
   /* ---------- product page + bag ---------- */
-  const PDP = { flavor: 'grapefruit', size: 24, qty: 1, view: 'photo' }; const PACK = {};
-  const VIEWS = [['photo', 'Product photo'], ['flat', 'From above'], ['splash', 'Splash photo']];
+  const PDP = { flavor: 'grapefruit', size: 24, qty: 1, view: 'splash' }; const PACK = {};
+  const VIEWS = [['splash', 'Splash photo'], ['photo', 'Product photo'], ['flat', 'From above']];
   const PHOTOS = { photo: ['pdp-hero', 'Cloudly Strawberry Cloud can in crushed ice with fresh strawberries'], flat: ['pdp-flat', 'Cloudly Strawberry Cloud can from above, surrounded by strawberries and ice'], splash: ['pdp-splash', 'Cloudly Strawberry Cloud can flying through a splash with strawberries and ice cubes'], flat2: ['pdp-flat-pink', 'Cloudly Strawberry Cloud can on pink, with strawberries, ice and mint'] };
   const viewThumbs = k => VIEWS.map(v => '<button type="button" class="vt vt-' + v[0] + '" data-view="' + v[0] + '" aria-label="' + (v[0] === 'pack' ? PDP.size + ' ' + v[1] : v[1]) + '" aria-pressed="' + (PDP.view === v[0]) + '" style="--t:' + colorOf(k) + '">' + (PHOTOS[v[0]] ? '<img class="ph" src="/photos/' + PHOTOS[v[0]][0] + '-thumb.webp" alt="">' : v[0] === 'spin' ? '<img src="/photos/spin/thumb.webp" alt=""><b>360°</b>' : v[0] === 'ingr' ? '<span class="it"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-6-7-5-11 2 0 5 1 5 5 0-4 3-5 5-5 1 4-1 8-5 11z"/></svg><b>Ingredients</b></span>' : v[0] === 'pack' ? '<img class="ph" src="/photos/strawberry-cloud-12-pack-thumb.webp" alt="">' : v[0] === 'pack' ? '<span class="pk">' + canPic(k) + canPic(k) + canPic(k) + '</span><em>' + PDP.size + '-pack</em>' : canPic(k)) + '</button>').join('');
   const SIZES = { 12: 24.99, 24: 46.99 };
@@ -1307,7 +1307,7 @@ footer p { margin: 0; color: var(--ink); font-size: 14px }
   }
   document.getElementById('shop').addEventListener('click', e => {
     const vw = e.target.closest('#pdp-thumbs [data-view]'); if (vw) { PDP.view = vw.dataset.view; renderShopPics(); return; }
-    const f = e.target.closest('#pdp-flavors [data-k]'); if (f) { PDP.flavor = f.dataset.k; PDP.view = 'photo'; renderPdp(); return; }
+    const f = e.target.closest('#pdp-flavors [data-k]'); if (f) { PDP.flavor = f.dataset.k; PDP.view = 'splash'; renderPdp(); return; }
     const n = e.target.closest('#pdp-sizes [data-n]'); if (n) { PDP.size = +n.dataset.n; renderPdp(); }
   });
   document.getElementById('pdp-minus').onclick = () => { PDP.qty = Math.max(1, PDP.qty - 1); renderPdp(); };
